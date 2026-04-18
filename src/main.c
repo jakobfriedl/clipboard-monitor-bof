@@ -1,3 +1,9 @@
+/*
+    Name clipboard-monitor-bof
+    Description: Async BOF to detect clipboard changes on a target system and return the clipboard contents.
+    Author: Jakob Friedl/virtualloc
+*/ 
+
 #include <windows.h> 
 #include "beacon.h"
 

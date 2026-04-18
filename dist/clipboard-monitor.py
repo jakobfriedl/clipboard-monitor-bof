@@ -17,7 +17,7 @@ if os.path.exists(ASYNC_DLL):
                     bof := os.path.join(SCRIPT_DIR, "clipboard-monitor.x64.o"),
                     params := conquest.bof_pack("ii", [
                         1,           # i: Monitor/Async mode
-                        interval,    # i: Polling interval
+                        interval,    # i: Polling interval in seconds
                     ]),
 
                     conquest.execute_alias(agentId, cmdline, f"dll {ASYNC_DLL} {EXPORT_FUNC} {conquest.async_bof_pack(bof, params)}") if os.path.exists(bof)
@@ -34,7 +34,7 @@ cmd_getClipboard = (
                 bof := os.path.join(SCRIPT_DIR, "clipboard-monitor.x64.o"),
                 params := conquest.bof_pack("ii", [
                     0,     # i: One-time request/Sync mode
-                    0,     # i: Polling interval
+                    0,     # i: Polling interval, not used in sync mode
                 ]),
 
                 conquest.execute_alias(agentId, cmdline, f"bof {bof} {params}") if os.path.exists(bof)

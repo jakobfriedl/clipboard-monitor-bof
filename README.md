@@ -44,8 +44,10 @@ Optional arguments:
 > Retrieving images from the clipboard only works in synchronous mode, due to large files blocking the agent's output pipe and preventing the `BeaconWakeup` function from being called.
 
 
-## Compilation
+## Installation
 
 ```
+git clone https://github.com/jakobfriedl/clipboard-monitor-bof
+cd clipboard-monitor-bof
 make 
 ```

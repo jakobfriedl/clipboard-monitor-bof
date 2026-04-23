@@ -1,5 +1,6 @@
 import conquest
 import os.path 
+import base64, time
 
 ASYNC_DLL = conquest.resources_root() + "/async-bof-loader/dist/async-bof.dll"
 EXPORT_FUNC = "Run"
@@ -27,6 +28,22 @@ if os.path.exists(ASYNC_DLL):
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
 
+def _getClipboardOutput(agentId, output):
+    conquest.output(agentId, output)
+    
+    prefix = "[+] Encoded Image: "
+    if prefix not in output:
+        return
+    raw = output[output.index(prefix) + len(prefix):].strip()
+
+    try:
+        filename = f"/tmp/clipboard_{int(time.time())}.bmp"
+        with open(filename, "wb") as f:
+            f.write(base64.b64decode(raw))
+        conquest.success(agentId, f"Clipboard image saved to {filename}")
+    except Exception as e:
+        conquest.error(agentId, f"Failed to save clipboard image: {e}", "")
+
 cmd_getClipboard = (
     conquest.createCommand(name="get-clipboard", description="Retrieve clipboard contents.", example="get-clipboard", 
                         message="Tasked agent to retrieve clipboard contents.", mitre=["T1115"])
@@ -40,4 +57,5 @@ cmd_getClipboard = (
                 conquest.execute_alias(agentId, cmdline, f"bof {bof} {params}") if os.path.exists(bof)
                 else conquest.error(agentId, f"Failed to open object file: {bof}", cmdline)
             ))
+            .setOutputHandler(_getClipboardOutput) 
     ).registerToGroup("situational awareness")

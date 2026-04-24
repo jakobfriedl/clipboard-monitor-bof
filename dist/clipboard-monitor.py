@@ -29,20 +29,20 @@ if os.path.exists(ASYNC_DLL):
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
 
 def _getClipboardOutput(agentId, output):
-    conquest.output(agentId, output)
-    
-    prefix = "[+] Encoded Image: "
-    if prefix not in output:
-        return
-    raw = output[output.index(prefix) + len(prefix):].strip()
+      conquest.output(agentId, output)
 
-    try:
-        filename = f"/tmp/clipboard_{int(time.time())}.bmp"
-        with open(filename, "wb") as f:
-            f.write(base64.b64decode(raw))
-        conquest.success(agentId, f"Clipboard image saved to {filename}")
-    except Exception as e:
-        conquest.error(agentId, f"Failed to save clipboard image: {e}", "")
+      prefix = "[+] Encoded Image: "
+      if prefix not in output:
+          return
+      raw = output[output.index(prefix) + len(prefix):].strip()
+
+      try:
+          filename = f"clipboard_{int(time.time())}.bmp"
+          conquest.add_screenshot(agentId, filename, base64.b64decode(raw))
+          conquest.success(agentId, f"Clipboard image stored in loot: {filename}")
+      
+      except Exception as e:
+          conquest.error(agentId, f"Failed to store clipboard image: {e}", "")
 
 cmd_getClipboard = (
     conquest.createCommand(name="get-clipboard", description="Retrieve clipboard contents.", example="get-clipboard", 

@@ -38,7 +38,7 @@ def _getClipboardOutput(agentId, output):
 
       try:
           filename = f"clipboard_{int(time.time())}.bmp"
-          conquest.add_screenshot(agentId, filename, base64.b64decode(raw), "Added via clipboard-monitor BOF.")
+          conquest.add_screenshot(agentId, filename, base64.b64decode(raw), "Source: clipboard-monitor BOF")
           conquest.success(agentId, f"Clipboard image stored in loot: {filename}")
       
       except Exception as e:

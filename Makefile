@@ -4,23 +4,16 @@ CCX64  := x86_64-w64-mingw32-gcc
 CCX86  := i686-w64-mingw32-gcc
 CFLAGS := -Wall -Werror -Os -s -Iinclude -D_NO_NTDLL_CRT_
 
-OCPY   := objcopy
-IMPORTS64 := include/imports.x64.txt
-IMPORTS86 := include/imports.x86.txt
-
 .DEFAULT: all
 all: bof
 
-bof: $(PROJECT).x64.o $(PROJECT).x86.o
+bof: dist/$(PROJECT).x64.o dist/$(PROJECT).x86.o
 
-$(PROJECT).x64.o: src/main.c
-	$(CCX64) -c $< -o dist/$@ $(CFLAGS)
-	@$(OCPY) --redefine-syms=$(IMPORTS64) dist/$@ dist/$@
+dist/$(PROJECT).x64.o: src/main.c include/common.h
+	$(CCX64) -c src/main.c -o $@ $(CFLAGS)
 
-$(PROJECT).x86.o: src/main.c
-	$(CCX86) -c $< -o dist/$@ $(CFLAGS)
-	@$(OCPY) --redefine-syms=$(IMPORTS86) dist/$@ dist/$@
-	
+dist/$(PROJECT).x86.o: src/main.c include/common.h
+	$(CCX86) -c src/main.c -o $@ $(CFLAGS)
+
 clean:
-	rm -f dist/$(PROJECT)*.x64.o
-	rm -f dist/$(PROJECT)*.x86.o
+	rm -f dist/$(PROJECT)*.o
